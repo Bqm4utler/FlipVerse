@@ -37,11 +37,11 @@
 .btn::before {
   background: var(--border-color);
   background-size: 300% 300%;
-  animation: move-bg7234 5s ease infinite;
+  animation: btn_animation 5s ease infinite;
   z-index: -2;
 }
 
-@keyframes move-bg7234 {
+@keyframes btn_animation {
   0% {
     background-position: 31% 0%;
   }
