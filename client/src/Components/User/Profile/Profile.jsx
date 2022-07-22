@@ -23,9 +23,9 @@ const Profile = () => {
                 // reference={nameRef}
                 type="email"
                 // value={name}
-                label="Email Address"
+                label="Email Id"
                 name="email"
-                placeholder="Email Address"
+                placeholder="Email Id"
                 required
               />
               <InputField
