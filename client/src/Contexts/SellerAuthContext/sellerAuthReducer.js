@@ -19,15 +19,15 @@ export default (state, action) => {
       return {
         ...state,
         ...action.payload,
-        isAuthenticated: true,
+        isSellerAuthenticated: true,
         loading: false,
         token: action.payload.token,
       };
     case USER_LOADED:
       return {
         ...state,
-        isAuthenticated: true,
-        error: null,
+        isSellerAuthenticated: true,
+        sellerError: null,
         loading: false,
         user: action.payload,
       };
@@ -38,16 +38,16 @@ export default (state, action) => {
       localStorage.removeItem("token");
       return {
         ...state,
-        isAuthenticated: false,
+        isSellerAuthenticated: false,
         loading: false,
-        error: action.payload,
+        sellerError: action.payload,
         token: null,
         user: null,
       };
     case CLEAR_ERRORS:
       return {
         ...state,
-        error: null,
+        sellerError: null,
       };
     default:
       return state;
