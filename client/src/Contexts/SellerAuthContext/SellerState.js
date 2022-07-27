@@ -18,15 +18,15 @@ import {
 const SellerAuthState = (props) => {
   const initialState = {
     token: localStorage.getItem("token"),
-    user: null,
-    error: null,
-    isAuthenticated: localStorage.getItem("token") ? true : false,
+    seller: null,
+    sellerError: null,
+    isAuthenticated: null,
     loading: true,
   };
 
   const [state, dispatch] = useReducer(sellerAuthReducer, initialState);
 
-  const loadUser = async (userData) => {
+  const loadSeller = async (userData) => {
     const config = {
       headers: {
         "Content-Type": "application/json",
@@ -48,7 +48,7 @@ const SellerAuthState = (props) => {
     }
   };
 
-  const registerUser = async (userData) => {
+  const registerSeller = async (userData) => {
     const config = {
       headers: {
         "Content-Type": "application/json",
@@ -62,7 +62,7 @@ const SellerAuthState = (props) => {
         config
       );
       dispatch({ type: REGISTER_SUCCESS, payload: res.data });
-      loadUser();
+      loadSeller();
       // const data = res.json();
       // console.log(res);
     } catch (error) {
@@ -71,7 +71,7 @@ const SellerAuthState = (props) => {
     }
   };
 
-  const login = async (userData) => {
+  const loginSeller = async (userData) => {
     const config = {
       headers: {
         "Content-Type": "application/json",
@@ -85,17 +85,17 @@ const SellerAuthState = (props) => {
         config
       );
       dispatch({ type: LOGIN_SUCCESS, payload: res.data });
-      loadUser();
+      loadSeller();
     } catch (error) {
       dispatch({ type: LOGIN_FAIL, payload: error.response.data.message });
     }
   };
 
-  const logout = () => {
+  const logoutSeller = () => {
     dispatch({ type: LOGOUT });
   };
 
-  const clearErrors = () => {
+  const clearSellerErrors = () => {
     dispatch({ type: CLEAR_ERRORS });
   };
 
@@ -103,15 +103,15 @@ const SellerAuthState = (props) => {
     <sellerAuthContext.Provider
       value={{
         token: state.token,
-        user: state.user,
-        error: state.error,
+        seller: state.user,
+        sellerError: state.sellerError,
         isAuthenticated: state.isAuthenticated,
         loading: state.loading,
-        registerUser,
-        clearErrors,
-        loadUser,
-        login,
-        logout,
+        registerSeller,
+        clearSellerErrors,
+        loadSeller,
+        loginSeller,
+        logoutSeller,
       }}
     >
       {props.children}
